@@ -1,5 +1,91 @@
 # Changelog
 
+## 2.5.0
+
+Since 2.4.7, we have closed **181 security advisory reports** covering BTCPay Server and BTCPayServer.Lightning.
+
+Thank you to **Anthropic's [OSS Scanner program](https://github.com/anthropics/oss-scanner)** (@oss-scanner) and the reporters who contributed to this review: @0xGenesi, @456765445681, @arefki, @carcabot, @DianaFoxington, @DicksonWu654, @furious-taro, @Heru1933, @hokvo, @Larslllllll, @let-the-dreamers-rise, @lmtlssss, @MrHodlX, @Nuhiat-Arefin, @ostermayer, @OverHzn, @roblittle083-byte, @superbot-helper, @tcp-raw, @tokenistq, @whp-wessel, and @xzensuai.
+
+### Breaking changes
+
+* **Translations**: Remove language fallback chains; translation dictionaries no longer inherit from another language.
+* **Checkout**: Remove the language selector from the checkout page; configure the storefront language in store settings instead (#7828) @TChukwuleta
+* **Upgrades**: Require servers older than 2.0.0 to upgrade to 2.0.x before upgrading to this release (#7852) @NicolasDorier
+* **Checkout translations**: No longer bundle non-English checkout translations. Download the appropriate language pack under **Server Settings > Translations** if the merchants use a language other than English. After upgrading to 2.5.0, update installed language packs to get the latest translations (#7828) @TChukwuleta
+* **On-chain payments**: Require at least one confirmation before settling invoices; existing `HighSpeed` settings now use `MediumSpeed` @Kukks
+* **Payjoin**: Remove Payjoin sending and receiving support, including related settings and API options (#7899) @NicolasDorier
+* **File storage**: Remove Amazon S3, Azure Blob Storage, and Google Cloud Storage backends; store uploads locally without additional setup. Operators using cloud storage must move existing files to local storage (#7848) @NicolasDorier
+
+### New features
+
+* **Server administration**: Add an opt-in `disableui` mode to disable account and administration UI while keeping APIs and public payment flows available (#7913) @NicolasDorier
+* **Translations**: Add per-account language preferences (#7616) @TChukwuleta
+* **Translations**: Add a storefront language setting that applies to customer-facing pages, including checkout, receipts, Payment Requests, Point of Sale, Crowdfund, and subscriptions. Migrate recognized legacy checkout language preferences when no storefront language is set (#7656 #7675 #7815 #7828) @TChukwuleta @NicolasDorier
+* **Translations**: Add local overrides for each translation dictionary, preserving corrections when language packs are updated @NicolasDorier
+* **Plugins**: Support bundled translations scoped to a plugin's context (#7907) @TChukwuleta
+* **API Keys**: Add optional expiration dates and restrictions by request path and HTTP method (#7892 #7906) @NicolasDorier
+* **Greenfield**: Add APIs to list, install, update, enable, disable, and uninstall plugins (#7903) @NicolasDorier
+* **Greenfield**: Expose the exchange rates recorded when an invoice was created (#7857) @im-xiangda-li
+* **Greenfield**: Add a read-only on-chain wallet metadata endpoint exposing output descriptors and account public keys (#7897) @NicolasDorier
+* **Lightning**: Support Core Lightning's built-in REST API ([BTCPayServer.Lightning#219](https://github.com/btcpayserver/BTCPayServer.Lightning/pull/219), #7846) @ostermayer
+* **Invoices**: Make public invoice and receipt link expiration configurable per store; use `0` for indefinite access (#7818) @NicolasDorier
+
+### Improvements
+
+* **Wallet**: Show output descriptors in wallet settings (#7896) @NicolasDorier
+* **Wallet**: Highlight the final broadcast step and warn when leaving a signed transaction without sending it (#7868) @NicolasDorier
+* **Plugins**: Simplify the installed plugins page with clearer status, updates, pending actions, and failure details (#7902) @thgO-O
+* **Checkout settings**: Explain how unified QR codes combine on-chain and Lightning payments (#7778) @Psycarlo
+* **Translations**: Support language-pack repository redirects and BCP 47 language identifiers (#7610 #7843) @TChukwuleta
+* **Translations**: Set page language and text direction from the active translation dictionary (#7860) @NicolasDorier
+* **Notifications**: Move retention cleanup to background processing and improve filtering performance (#7806) @NicolasDorier
+* **Subscriptions**: Keep other subscriptions responsive when one store's payment service is slow (#7887) @NicolasDorier
+
+### Fixes
+
+* **Lightning payouts**: Recognize completed payments after a send error and keep unresolved payouts reserved during reconciliation (#7851 #7874) @NicolasDorier
+* **Lightning**: Correct LNDHub payment reporting and update Lightning connection libraries (#7850 #7889) @NicolasDorier
+* **Bitcoin fees**: Retry scheduled fee refreshes after NBXplorer connection failures without interrupting the background service (#7859) @im-xiangda-li
+* **Refunds**: Prevent duplicate non-custom refunds while an existing refund remains unarchived @Kukks
+* **Payouts**: Exclude the store's exchange-rate spread when calculating payout amounts @Kukks
+* **Invoices**: Report failed manual status changes instead of showing success (#7800) @blurman-ai
+* **Invoices**: Keep payment fees from producing negative net amounts and require a positive net payment to set a top-up invoice's amount (#7888) @NicolasDorier
+* **Payment Requests**: Reopen expired requests when their expiration is extended into the future (#7809) @efeesrefinal
+* **Payment Requests**: Keep merchant email addresses and internal reference IDs out of public responses (#7888) @NicolasDorier
+* **Point of Sale**: Prevent inventory from being returned twice when an expired invoice is marked invalid (#7780) @tumutech
+* **Point of Sale**: Account for item quantities correctly in sales totals and statistics (#7882) @NicolasDorier
+* **Forms**: Reject unresolved mapped prices instead of creating an invoice with an unintended amount (#7895) @NicolasDorier
+* **LNURL**: Enforce Crowdfund availability and target limits, and verify the matching settled Lightning payment (#7891) @NicolasDorier
+* **LNURL**: Keep advertised minimum and maximum payment amounts consistent (#7864) @NicolasDorier
+* **Subscriptions**: Validate grace, trial, and reminder periods (#7802) @TChukwuleta
+* **Reports**: Fix sorting, State badges, links, chart colors, unusual field names, and non-text URL values (#7824 #7826 #7832) @ostermayer
+* **Reports**: Prevent repeated reloads when the browser uses a timezone alias (#7869) @maydalabs
+* **Reports**: Escape spreadsheet formulas in CSV exports (#7819) @ostermayer
+* **API Keys**: Fix View Usage for keys used across multiple stores and honor unchecked permissions during authorization (#7795 #7864) @tumutech @NicolasDorier
+* **Notifications**: Correct pagination and filtering, and return Not Found for unknown notification IDs (#7796 #7806) @efeesrefinal @NicolasDorier
+* **Greenfield**: Combine wallet transaction filters correctly, avoid applying pagination twice, and return Not Found for invalid transaction IDs (#7810 #7864) @efeesrefinal @NicolasDorier
+* **Greenfield client**: Make invoice status filters independent of the operating system's culture (#7787) @efeesrefinal
+* **Files**: Delete the stored file as well as its database entry when deleting through Greenfield (#7822) @ostermayer
+* **Wallet**: Display import errors correctly and tolerate invalid saved label colors (#7889 #7891) @NicolasDorier
+* **Wallet**: Preserve hot-wallet status when updating the same wallet's payment method configuration @Kukks
+* **Server settings**: Fix the Use current URL button clearing the server's Base URL @NicolasDorier
+* **Amounts**: Correct significant-digit rounding for negative amounts (#7782) @amartya1523
+* **Security**: Strengthen outbound destination checks for onion, scoped IPv6, NAT64, IPv4-compatible, and 6to4 addresses, and apply SSRF protection to store SMTP connections (#7854 #7855 #7856 #7858) @NicolasDorier @furious-taro
+* **Security**: Harden account restrictions, session revocation, two-factor attempt accounting, and interactive Blazor connections (#7878 #7886 #7888 #7891) @Kukks @NicolasDorier
+* **Security**: Require permission to create approved pull payments when scheduling wallet payouts or overriding payout exchange rates (#7888) @Kukks @NicolasDorier
+* **Security**: Strengthen HTML and JSON encoding, rich-text sanitization, and rendering of app item titles (#7847 #7877) @ostermayer @NicolasDorier
+* **Security**: Bound untrusted request sizes, payment identifiers, rate queries, form processing, and notification responses to prevent excessive resource use (#7853 #7872 #7876 #7880 #7881 #7882 #7884 #7901 #7904) @NicolasDorier
+* **Lightning logs**: Remove credentials from logged connection URLs without corrupting the remaining URL (#7898) @harshitsaini17
+
+### Miscellaneous
+
+* **Greenfield**: Remove legacy `/payment-methods/OnChain/{cryptoCode}` route rewrites; use `/payment-methods/{cryptoCode}-CHAIN` routes instead (#7905) @NicolasDorier
+* **Checkout**: Remove the per-invoice `checkout.language` API option; use the store's language setting instead (#7815) @TChukwuleta
+* **Apps**: Remove separate Point of Sale and Crowdfund HTML language settings; derive language and text direction from the active translation dictionary (#7860) @NicolasDorier
+* **Wallet setup**: Remove the leftover RPC import option (#7875) @NicolasDorier
+* **Plugins**: Deprecate `IFileService` in favor of `FileService`, retaining a compatibility adapter (#7848) @NicolasDorier
+* **Translations**: Refresh built-in translation strings (#7890) @TChukwuleta
+
 ## 2.4.7
 
 This bug-fix release addresses security, reliability, and payment-accounting issues. Updating is highly recommended, especially for servers shared by multiple merchants.
