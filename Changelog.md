@@ -69,6 +69,7 @@ Thank you to **Anthropic's [OSS Scanner program](https://github.com/anthropics/o
 * **Wallet**: Display import errors correctly and tolerate invalid saved label colors (#7889 #7891) @NicolasDorier
 * **Wallet**: Preserve hot-wallet status when updating the same wallet's payment method configuration @Kukks
 * **Server settings**: Fix the Use current URL button clearing the server's Base URL @NicolasDorier
+* **External services**: Read inline macaroons and preserve settings values containing `=` (#7915) @harshitsaini17
 * **Amounts**: Correct significant-digit rounding for negative amounts (#7782) @amartya1523
 * **Security**: Strengthen outbound destination checks for onion, scoped IPv6, NAT64, IPv4-compatible, and 6to4 addresses, and apply SSRF protection to store SMTP connections (#7854 #7855 #7856 #7858) @NicolasDorier @furious-taro
 * **Security**: Harden account restrictions, session revocation, two-factor attempt accounting, and interactive Blazor connections (#7878 #7886 #7888 #7891) @Kukks @NicolasDorier
