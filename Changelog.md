@@ -25,7 +25,7 @@ Thank you to **Anthropic's [OSS Scanner program](https://github.com/anthropics/o
 * **API Keys**: Add optional expiration dates and restrictions by request path and HTTP method (#7892 #7906) @NicolasDorier
 * **Greenfield**: Add APIs to list, install, update, enable, disable, and uninstall plugins (#7903) @NicolasDorier
 * **Greenfield**: Expose the exchange rates recorded when an invoice was created (#7857) @im-xiangda-li
-* **Greenfield**: Allow integrations to read wallet configuration without permission to change it (#7897) @NicolasDorier
+* **Greenfield**: Add a read-only on-chain wallet metadata API exposing the wallet label, output descriptor, derivation scheme, and account public keys (#7897) @NicolasDorier
 * **Lightning**: Support Core Lightning's built-in REST API ([BTCPayServer.Lightning#219](https://github.com/btcpayserver/BTCPayServer.Lightning/pull/219), #7846) @ostermayer
 * **Invoices**: Make public invoice and receipt link expiration configurable per store; use `0` for indefinite access (#7818) @NicolasDorier
 
