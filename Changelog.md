@@ -35,7 +35,6 @@ Thank you to **Anthropic's [OSS Scanner program](https://github.com/anthropics/o
 * **Wallet**: Highlight the final broadcast step and warn when leaving a signed transaction without sending it (#7868) @NicolasDorier
 * **Plugins**: Simplify the installed plugins page with clearer status, updates, pending actions, and failure details (#7902) @thgO-O
 * **Checkout settings**: Explain how unified QR codes combine on-chain and Lightning payments (#7778) @Psycarlo
-* **Translations**: Display pages with the selected language's text direction, including right-to-left languages (#7860) @NicolasDorier
 * **Subscriptions**: Keep other subscriptions responsive when one store's payment service is slow (#7887) @NicolasDorier
 
 ### Fixes
